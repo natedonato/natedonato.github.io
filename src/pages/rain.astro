@@ -1,3 +1,7 @@
+---
+import PageTransition from "../components/PageTransition.astro";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -15,11 +19,12 @@
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <PageTransition intro={false} />
     <audio id="rain" src="./rain.mp3" loop></audio>
     <audio id="thunder" src="./thunder.mp3"></audio>
     <!-- <audio id="shishi" src="./shishiodoshi.mp3" loop></audio> -->
   </head>
-  <style>
+  <style is:inline>
     html {
       height: 100%;
       background: hwb(0 89% 11%);
@@ -105,8 +110,8 @@
 
   <body>
     <div id="overlay">
-      click/tap to enjoy the rain<br /><span
-        style="opacity: 0.8; font-size: 12px"
+      click/tap to enjoy the
+      rain<br /><span style="opacity: 0.8; font-size: 12px"
         >(audio will play)</span
       >
     </div>
@@ -116,11 +121,11 @@
       </div>
       <p>rainy days are some of my favorites</p>
       <!-- prettier-ignore -->
-      <p class="detail">made with vanilla JS, ❤️ + ☕ by <a href="https://www.natedonato.com/">Nate Donato</a><span
+      <p class="detail">made with vanilla JS, ❤️ + ☕ by <a href="../">Nate Donato</a><span
         style="opacity: 0.8; font-size: 10px; line-height: 12px; white-space: pre"> - © 2023</span></p>
     </div>
   </body>
-  <script>
+  <script is:inline>
     let audioActive = false;
     document.addEventListener("click", function handler(event) {
       audioActive = true;

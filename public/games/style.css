@@ -48,23 +48,16 @@ h6 {
 
 /* end boilerplate */
 
+html {
+  background: rgb(9, 0, 44);
+}
+
 body {
   line-height: 1.2;
   -webkit-font-smoothing: antialiased;
   font-family: LatinModernMono, "Courier New", Courier, monospace;
   color: rgb(203, 203, 203);
   /* font-weight: bold; */
-  background: black;
-  animation: bgFade 1s ease forwards 0.5s;
-}
-
-@keyframes bgFade {
-  from {
-    background: black;
-  }
-  to {
-    background: rgb(9, 0, 44);
-  }
 }
 
 h1 {
@@ -93,22 +86,11 @@ a {
   min-height: 92%;
   display: flex;
   align-items: center;
-  opacity: 0;
-  animation: fadeIn 0.5s forwards 0.5s ease;
 }
 
 .tagline {
   font-size: 13px;
   margin-top: 12px;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .content-container {

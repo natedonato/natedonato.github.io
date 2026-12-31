@@ -1,3 +1,7 @@
+---
+import PageTransition from "../components/PageTransition.astro";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -17,6 +21,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <PageTransition links="a" />
   </head>
 
   <body>
@@ -33,7 +38,7 @@
         <div class="col colB">
           <ul class="main-links">
             <li><a href="./about/">About</a></li>
-            <li><a href="https://www.natedonato.com/cv/">CV</a></li>
+            <li><a href="./cv/">CV</a></li>
             <li><a href="./projects/">Web projects</a></li>
             <li><a href="./games/">Games</a></li>
             <li><a href="https://www.natedonato.com/generative/">GenArt</a></li>
@@ -82,7 +87,8 @@
 
     <script is:inline>
       let links = document.querySelectorAll("a");
-      setTimeout(() => setInterval(hueShiftLinks, 3000), 1000);
+      setTimeout(hueShiftLinks, 1000);
+      setInterval(hueShiftLinks, 3000);
 
       function hueShiftLinks() {
         let randomHue = Math.floor(Math.random() * 360);

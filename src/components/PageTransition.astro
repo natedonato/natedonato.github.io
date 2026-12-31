@@ -1,0 +1,142 @@
+---
+// Fades between pages on this site: text fades out, the background shifts
+// straight to the next page's color, and the new text fades in.
+// Put it in <head>. Browsers without cross-page view transitions, and visitors
+// with reduced motion on, get ordinary page loads.
+interface Props {
+  /** Selector for links whose drifting colors carry over between pages. */
+  links?: string;
+  /** Fade in from black on a first visit. Off for pages with their own intro. */
+  intro?: boolean;
+}
+const { links, intro = true } = Astro.props;
+---
+
+{/* Matches nothing, so the first paint waits until the page is parsed. */}
+<link rel="expect" href="#page-end" blocking="render" />
+
+{intro && <style is:inline>
+  /* Set the page color on html, not body, so only the content fades. */
+  html:not(.from-site) {
+    animation: intro-color 1.2s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  html:not(.from-site) body {
+    animation: intro-content 1.2s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes intro-color {
+    from {
+      background-color: black;
+    }
+  }
+  @keyframes intro-content {
+    from {
+      opacity: 0;
+    }
+  }
+</style>}
+
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  ::view-transition-image-pair(root) {
+    isolation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  /* 0.45s in all: a quick exit, then a long, soft landing. */
+  ::view-transition {
+    animation: page-color 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.31s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes page-color {
+    from {
+      background: var(--page-from);
+    }
+    to {
+      background: var(--page-to);
+    }
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script is:inline data-links={links}>
+  {
+    const selector = document.currentScript.dataset.links;
+    const getLinks = () =>
+      selector ? [...document.querySelectorAll(selector)] : [];
+
+    // The color filling the page: the CV's intro, its wrapper, or body / html.
+    const pageColor = () => {
+      const layers = [
+        document.querySelector(".background"),
+        document.body.firstElementChild,
+        document.body,
+        document.documentElement,
+      ];
+      for (const el of layers) {
+        if (!el) continue;
+        const { opacity, backgroundColor } = getComputedStyle(el);
+        const fillsPage =
+          el === document.body || el.offsetWidth >= innerWidth * 0.9;
+        if (
+          fillsPage &&
+          opacity !== "0" &&
+          backgroundColor !== "rgba(0, 0, 0, 0)"
+        ) {
+          return backgroundColor;
+        }
+      }
+      return "white";
+    };
+
+    addEventListener("pageswap", () => {
+      sessionStorage.pageColor = pageColor();
+      const colors = getLinks()
+        .map((link) => link.style.color)
+        .filter(Boolean);
+      if (colors.length) sessionStorage.linkColors = JSON.stringify(colors);
+    });
+
+    addEventListener("pagereveal", (event) => {
+      if (!event.viewTransition) return;
+      const root = document.documentElement;
+      root.classList.add("from-site");
+
+      const color = pageColor();
+      root.style.setProperty("--page-from", sessionStorage.pageColor || color);
+      root.style.setProperty("--page-to", color);
+
+      const colors = JSON.parse(sessionStorage.linkColors || "[]");
+      if (!colors.length) return;
+      const links = getLinks();
+      links.forEach((link, i) => {
+        link.style.transition = "none";
+        link.style.color = colors[i % colors.length];
+      });
+      document.body.offsetWidth; // apply the colors before transitions resume
+      links.forEach((link) => (link.style.transition = ""));
+    });
+  }
+</script>

@@ -49,11 +49,14 @@ h6 {
 
 /* end boilerplate */
 
+html {
+  background: black;
+}
+
 body {
   line-height: 1.2;
   -webkit-font-smoothing: antialiased;
   font-family: LatinModernMono, "Courier New", Courier, monospace;
-  background: black;
   color: rgb(203, 203, 203);
   /* font-weight: bold; */
 }
@@ -76,22 +79,11 @@ a {
   min-height: 95%;
   display: flex;
   align-items: center;
-  opacity: 0;
-  animation: fadeIn 3s forwards 1s ease;
 }
 
 .tagline {
   font-size: 13px;
   margin-top: 12px;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .content-container {

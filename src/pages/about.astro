@@ -1,3 +1,7 @@
+---
+import PageTransition from "../components/PageTransition.astro";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -73,8 +77,6 @@
         min-height: 95%;
         display: flex;
         align-items: center;
-        opacity: 0;
-        animation: fadeIn 2s ease forwards;
       }
 
       a:focus,
@@ -86,18 +88,8 @@
         text-decoration: none;
       }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-
-        to {
-          opacity: 1;
-        }
-      }
-
       html {
-        background: black;
+        background: #141414;
         color: white;
         font-family: LatinModernMono, "Courier New", Courier, monospace;
       }
@@ -209,6 +201,7 @@
         }
       }
     </style>
+    <PageTransition links="a, span" />
   </head>
 
   <body>
@@ -447,7 +440,7 @@
             /></span
             >. I&#39;m bad at picking favorites, but my favorite color has
             traditionally been green. I like coffee, dumplings, bonsai trees,
-            and <a href="https://natedonato.com/rain">rainy days</a>.
+            and <a href="../rain/">rainy days</a>.
           </p>
           <p>
             Professionally I&#39;ve been a Software Engineer / Web Developer for
@@ -460,8 +453,8 @@
             <a href="https://www.guideline.com/">Guideline</a>, and more. I
             started in 2019 as a developer for
             <a href="https://alpaca.markets">Alpaca.markets</a>. You can see
-            more about my development experience on my
-            <a href="https://natedonato.com/cv">CV</a> page.
+            more about my development experience on my <a href="../cv/">CV</a>
+            page.
           </p>
           <p>
             Prior to dev work, I did stints as a subsitute teacher (K-12), an
@@ -491,10 +484,10 @@
           </p>
           <p>
             Outside of work I&#39;m always up to different stuff like making
-            <a href="https://natedonato.com/games">games</a> and
+            <a href="../games/">games</a> and
             <a href="https://natedonato.com/generative">generative artwork</a>
-            for fun, writing <a href="https://natedonato.com/zines">zines</a>,
-            drawing animated gifs, taking photos on my
+            for fun, writing <a href="../zines/">zines</a>, drawing animated
+            gifs, taking photos on my
             <span tabindex="0" title="Minolta x370"
               >film
               camera<img class="popup" src="../assets/about/minolta.gif" alt=""
@@ -592,8 +585,8 @@
 
       let circle = document.querySelector(".circle");
 
-      setTimeout(() => hueShiftLinks(), 3000);
-      setTimeout(() => setInterval(hueShiftLinks, 5000), 3000);
+      setTimeout(hueShiftLinks, 1000);
+      setInterval(hueShiftLinks, 5000);
       function hueShiftLinks() {
         let randomHue = Math.floor(Math.random() * 360);
         let randomOffset = 5 + Math.floor(Math.random() * 40);

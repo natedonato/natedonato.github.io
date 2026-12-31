@@ -36,6 +36,6 @@ To add another component, create it in `src/components/` and list it in `PostBod
 ## Layout
 
 - `src/pages/`: the site's pages
-- `public/`: files served as they are, including `/rain/` and the zine PDFs
+- `public/`: files served as they are, including the rain page sounds and the zine PDFs
 
 Other repos also publish under this domain (such as `/generative/`), so don't reuse their names for pages.

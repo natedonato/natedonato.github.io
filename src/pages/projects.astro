@@ -1,3 +1,7 @@
+---
+import PageTransition from "../components/PageTransition.astro";
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -66,22 +70,16 @@
 
       /* end boilerplate */
 
+      html {
+        background: rgb(3 23 70);
+      }
+
       body {
         line-height: 1.2;
         -webkit-font-smoothing: antialiased;
         font-family: LatinModernMono, "Courier New", Courier, monospace;
-        background: black;
         color: #fffdec;
         /* font-weight: bold; */
-        animation: fadeBg 1s ease forwards;
-      }
-      @keyframes fadeBg {
-        from {
-          background: black;
-        }
-        to {
-          background: rgb(3 23 70);
-        }
       }
 
       h1 {
@@ -120,16 +118,6 @@
         /* min-height: 100%; */
         padding-top: 50px;
         padding: 50px 20px;
-        opacity: 0.01;
-        animation: fadeIn 1s ease forwards 0.2s;
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0.01;
-        }
-        to {
-          opacity: 1;
-        }
       }
 
       .info {
@@ -162,6 +150,7 @@
         }
       }
     </style>
+    <PageTransition />
   </head>
 
   <body>
@@ -173,8 +162,8 @@
       <div class="project-list">
         <h2>Games</h2>
         <p>
-          Check my <a href="https://www.natedonato.com/games/">games page</a> to
-          play some web games I've made.
+          Check my <a href="../games/">games page</a> to play some web games
+          I've made.
         </p>
         <h2>Generative Art</h2>
         <p>
@@ -193,7 +182,7 @@
           Elon Musk on April 28th 2023
         </p>
         <p>
-          <a href="../rain">Rain</a> - A little rainy day soundscape and
+          <a href="../rain/">Rain</a> - A little rainy day soundscape and
           particle effect in native JS.
         </p>
         <h3>2019:</h3>
