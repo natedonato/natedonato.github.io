@@ -1,4 +1,5 @@
 ---
+import Footer from "../components/Footer.astro";
 import PageTransition from "../components/PageTransition.astro";
 ---
 
@@ -81,7 +82,7 @@ import PageTransition from "../components/PageTransition.astro";
         </div>
       </section>
     </div>
-    <footer>© Nate Donato 2023</footer>
+    <Footer back={false} />
 
     <script is:inline>
       let links = document.querySelectorAll("a");

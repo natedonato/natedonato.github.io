@@ -121,8 +121,8 @@ import PageTransition from "../components/PageTransition.astro";
       </div>
       <p>rainy days are some of my favorites</p>
       <!-- prettier-ignore -->
-      <p class="detail">made with vanilla JS, ❤️ + ☕ by <a href="../">Nate Donato</a><span
-        style="opacity: 0.8; font-size: 10px; line-height: 12px; white-space: pre"> - © 2023</span></p>
+      <p class="detail">made with vanilla JavaScript, by hand, by <a href="../">Nate Donato</a><span
+        style="opacity: 0.8; font-size: 10px; line-height: 12px; white-space: pre"> - 2023</span></p>
     </div>
   </body>
   <script is:inline>
@@ -172,7 +172,7 @@ import PageTransition from "../components/PageTransition.astro";
       let height = rainHeight + (Math.random() - 0.5) * rainHeight * 1.2;
       let slope = rainSlope + ((Math.random() - 0.5) * rainSlope) / 2;
       let speed = rainSpeed + ((Math.random() - 0.5) * rainSpeed) / 2;
-      let cut = Math.random() * (canvas.height / 2 - height / 3);
+      let cut = Math.random() * (canvas.height - canvas.height / 16);
 
       // let cut = 10;
       const drop = {
@@ -229,7 +229,7 @@ import PageTransition from "../components/PageTransition.astro";
       drop.y += dt * drop.speed;
       drop.x += (dt * drop.speed) / drop.slope;
 
-      if (drop.y > drop.cut) {
+      if (drop.y + drop.height > drop.cut) {
         if (Math.random() > 0.3) {
           splashes.push({
             x: drop.x + drop.height / drop.slope,

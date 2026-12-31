@@ -1,4 +1,5 @@
 ---
+import Footer from "../components/Footer.astro";
 import PageTransition from "../components/PageTransition.astro";
 ---
 
@@ -548,16 +549,10 @@ import PageTransition from "../components/PageTransition.astro";
       <br />
     </div>
 
-    <footer class="footer">
-      <p>
-        Want to get in touch?<br /> Find me on
-        <a href="https://www.linkedin.com/in/natedonato/">LinkedIn</a><br />
-        <br />
-        <a href="../">&lt;== Go back home</a>
-        <br />
-        © Nate Donato {new Date().getFullYear()} <br />
-      </p>
-    </footer>
+    <Footer background="white">
+      Want to get in touch?<br /> Find me on
+      <a href="https://www.linkedin.com/in/natedonato/">LinkedIn</a>
+    </Footer>
 
     <script is:inline>
       // Shake the logo of whichever job is at the middle of the screen.

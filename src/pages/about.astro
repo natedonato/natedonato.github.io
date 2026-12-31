@@ -1,4 +1,5 @@
 ---
+import Footer from "../components/Footer.astro";
 import PageTransition from "../components/PageTransition.astro";
 ---
 
@@ -74,7 +75,8 @@ import PageTransition from "../components/PageTransition.astro";
       }
 
       .main-container {
-        min-height: 95%;
+        /* leaves room for the footer */
+        min-height: calc(100% - 80px);
         display: flex;
         align-items: center;
       }
@@ -536,10 +538,10 @@ import PageTransition from "../components/PageTransition.astro";
             Thanks for stopping by my little web corner! Hope you enjoy the
             stay.
           </p>
-          <p><a href="../">&lt;== Go back home</a></p>
         </div>
       </div>
     </div>
+    <Footer />
     <script is:inline>
       // give random positions to images
       let imgs = document.querySelectorAll(".popup");

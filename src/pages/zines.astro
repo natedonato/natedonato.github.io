@@ -164,9 +164,7 @@ import PageTransition from "../components/PageTransition.astro";
           </div>
         </li>
       </ul>
-      <div class="back">
-        <a href="https://www.natedonato.com"> &lt;== </a>
-      </div>
+      <a class="back" href="/" aria-label="Back home">&lt;==</a>
     </div>
   </body>
 
@@ -216,6 +214,9 @@ import PageTransition from "../components/PageTransition.astro";
     }
 
     .back {
+      display: block;
+      color: black;
+      text-decoration: none;
       background-color: white;
       width: 80px;
       height: 40px;
@@ -226,11 +227,6 @@ import PageTransition from "../components/PageTransition.astro";
       margin: 0 auto;
       margin-top: 40px;
       margin-bottom: 20px;
-    }
-
-    .back a {
-      color: black;
-      text-decoration: none;
     }
 
     @media only screen and (max-width: 700px) {

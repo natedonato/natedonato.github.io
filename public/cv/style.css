@@ -720,16 +720,8 @@ a:hover {
   color: #ff14f3;
 }
 
-.footer {
+footer {
   margin-top: 20px;
-  background: white;
-  padding: 40px 10px;
-}
-
-.footer p {
-  line-height: 1.5;
-  display: inline-block;
-  vertical-align: middle;
 }
 
 #ast1 {

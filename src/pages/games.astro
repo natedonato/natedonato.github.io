@@ -1,4 +1,5 @@
 ---
+import Footer from "../components/Footer.astro";
 import PageTransition from "../components/PageTransition.astro";
 ---
 
@@ -70,11 +71,7 @@ import PageTransition from "../components/PageTransition.astro";
         </div>
       </section>
     </div>
-    <footer>
-      <a href="../">&lt;== back home</a>
-      <br />
-      © Nate Donato 2023 <br /><br />
-    </footer>
+    <Footer />
 
     <script is:inline>
       let links = document.querySelectorAll("a");

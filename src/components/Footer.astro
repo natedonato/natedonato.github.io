@@ -1,0 +1,39 @@
+---
+// The footer shared by every page. It takes the page's own colors unless told otherwise.
+// The year is set when the site is built.
+// Usage: <Footer />, <Footer back={false} />, or with colors and extra text above the link:
+// <Footer background="white" color="black">Say hi!</Footer>
+interface Props {
+  back?: boolean;
+  background?: string;
+  color?: string;
+}
+const { back = true, background, color } = Astro.props;
+const hasExtra = Astro.slots.has("default");
+---
+
+<footer class:list={{ filled: background }} style={{ background, color }}>
+  {hasExtra && <p class="extra">
+    <slot />
+  </p>}
+  {back && <p>
+    <a href="/">&lt;== back home</a>
+  </p>}
+  <p>© Nate Donato {new Date().getFullYear()}</p>
+</footer>
+
+<style>
+  footer {
+    padding-bottom: 1.2em;
+    text-align: center;
+  }
+  .filled {
+    padding: 40px 10px;
+  }
+  p {
+    margin: 0;
+  }
+  .extra {
+    margin-bottom: 1.5em;
+  }
+</style>
