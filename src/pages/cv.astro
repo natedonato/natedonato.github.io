@@ -70,8 +70,7 @@
             <br />
             <ul>
               <li>
-                Lead developer for complete rebranding and replatforming of the <a
-                  href="https://www.mojave.agency/">refreshed company website!</a>
+                Lead developer for complete rebranding and replatforming of the refreshed company website:
               </li>
               <li style="list-style: none;">
                 <ul>
@@ -349,37 +348,13 @@
             </ul>
           </div>
           <div class="card-img-container">
-            <video class="card-img" autoplay="autoplay" loop="loop" muted playsinline width="285" height="142"
-              style="transform: translateZ(0);">
-              <source src="img/other.mp4" type="video/mp4" />
-              <!-- <img class="card-img" width="285" height="142" src="img/other.gif" alt="Other clients" /> -->
-            </video>
+            <div>
+              <video class="card-img" autoplay="autoplay" loop="loop" muted playsinline width="285" height="142">
+                <source src="img/other.mp4" type="video/mp4" />
+                <!-- <img class="card-img" width="285" height="142" src="img/other.gif" alt="Other clients" /> -->
+              </video>
+            </div>
           </div>
-        </div>
-        <div class="card card-no-img">
-          <div class="card-detail">
-            <h2>Earlier Experience:</h2>
-            <b>Study Smart Tutors</b><br />
-            <em>Teacher | 2018 - 2019</em>
-            <p>Instructed students in Algebra, Geometry & Data Analysis as well as English Comprehension and Writing to
-              prepare them for their SAT reasoning test</p>
-            <br />
-            <b>Swing Education</b><br />
-            <em>Substitute Teacher | 2017 - 2018</em>
-            <p>Substitute teacher for public and private schools, grades Kindergarten - 12th.</p>
-            <br />
-            <b>Star Grocery</b><br />
-            <em>Clerk | 2016 - 2019</em>
-            <ul>
-              <li>Managed daily operations for produce department including sanitation and seasonal stock rotation
-              </li>
-              <li>Cashiered for over 80 customers daily while providing excellent customer service and support
-              </li>
-              <li>Worked as part of a team of 5 maintaining daily inventory of products and displays
-              </li>
-            </ul>
-          </div>
-          <div class="card-img-container"></div>
         </div>
       </div>
       <!-- <br />
@@ -429,6 +404,14 @@
   </footer>
 
   <script is:inline>
+    // Shake the logo of whichever job is at the middle of the screen.
+    const cardObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("active", entry.isIntersecting);
+      }
+    }, { rootMargin: "-50% 0px" });
+    document.querySelectorAll(".card").forEach((card) => cardObserver.observe(card));
+
     // function scrollStop(callback, refresh = 66) {
     //   // Make sure a valid callback was provided
     //   if (!callback || typeof callback !== "function") return;

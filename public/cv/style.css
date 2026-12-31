@@ -152,10 +152,6 @@ h6 {
     border-right: 0.75rem solid rgb(255, 255, 255);
 }
 
-.card-no-img .card-detail::before{
-  display: none;
-}
-
 .card:nth-of-type(even) .card-detail:before{
   left: auto;
   right: -0.75rem;
@@ -200,7 +196,8 @@ h6 {
 
     .card-detail{
       width: 100%;
-      background-color: unset;
+      margin-top: 24px; /* room for the logo to grow */
+      padding-bottom: 12px;
     }
     
     .card-detail::before{
@@ -226,13 +223,16 @@ h6 {
   transform: scaleZ(1);
 }
 
-.card:hover{
+/* The script in cv.astro marks the card at the middle of the screen as active. */
+.card.active{
   z-index: 10;
 }
 
-.card-detail:hover + .card-img-container .card-img, .card-img:hover {
-  animation: 0.5s infinite shakething;
-  transform: scale(1.25);
+@media (prefers-reduced-motion: no-preference) {
+  .card.active .card-img {
+    animation: 0.5s infinite shakething;
+    transform: scale(1.25);
+  }
 }
 
 .minor-projects-list li {
@@ -285,6 +285,19 @@ a:hover {
   transform: scale(1.08) rotate(-1.5deg);
   /* transition: box-shadow 400ms ease 0s;
   box-shadow: 0px 1px 0px #5773ff; */
+}
+
+/* Logos tilt with the active card instead of on hover. */
+.card-img-container > *,
+.card-img-container a:hover {
+  transition: transform 150ms ease;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card.active .card-img-container > * {
+    transform: scale(1.08) rotate(-1.5deg);
+  }
 }
 
 .hero{
@@ -723,7 +736,7 @@ a:hover {
   bottom: 0;
   left: 0;
   right: 0;
-  background: #ecb151;
+  background: #043c46; /* matches img/turnitin2.png */
   animation: fadeOut 2.5s forwards;
   animation-delay: 1s;
 }
