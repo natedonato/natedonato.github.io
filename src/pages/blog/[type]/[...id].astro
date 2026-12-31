@@ -1,0 +1,37 @@
+---
+import PostBody from '../../../components/PostBody.astro';
+import Blog from '../../../layouts/Blog.astro';
+import { formatDate, getPosts, postTitle, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { type: post.collection, id: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props as { post: Post };
+const title = postTitle(post);
+const description =
+  post.collection === 'essays' ? post.data.summary
+  : post.collection === 'photos' ? post.data.alt
+  : 'A note by Nate Donato.';
+---
+<Blog title={title} description={description}>
+  <nav><a href="/blog/">&lt;== blog</a></nav>
+  <article>
+    <h1>{title}</h1>
+    {post.collection === 'essays' && <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>}
+    <PostBody post={post} />
+  </article>
+</Blog>
+
+<style>
+  h1 {
+    margin: 24px 0 8px;
+  }
+  time {
+    display: block;
+    margin-bottom: 24px;
+  }
+</style>

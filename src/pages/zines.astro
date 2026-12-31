@@ -168,7 +168,7 @@
   </div>
 </body>
 
-<style>
+<style is:inline>
 
 *{
   box-sizing: border-box;
@@ -259,7 +259,7 @@
   }
 
 </style>
-<script>
+<script is:inline>
   let zines = [...document.querySelectorAll("li")].slice(1);
   let size = 120;
   zines.forEach(zine => zine.style.transform = `translate(${Math.random()* size - 0.5*size}px)`)
