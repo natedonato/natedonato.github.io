@@ -1,0 +1,104 @@
+---
+// A doodle that rolls as the page scrolls, surprised until it stops.
+// On wide screens it rolls down the right side of the content. On narrow ones
+// it sits where you place it, then rolls off to the right.
+// It stays still when reduced motion is on.
+interface Props {
+  /** Width of the page's centered content in pixels, to sit just beside it. */
+  contentWidth?: number;
+  /** White lines, for dark pages. */
+  light?: boolean;
+}
+const { contentWidth = 900, light = false } = Astro.props;
+---
+
+<div class="track">
+  <div
+    id="doodle"
+    class:list={["doodle", { light }]}
+    style={`--half-content: ${contentWidth / 2}px`}
+  >
+    <img src="/assets/doodle/calm.png" width="110" height="110" alt="" />
+    <img src="/assets/doodle/surprised.png" width="110" height="110" alt="" />
+  </div>
+</div>
+
+<style>
+  .track {
+    overflow-x: clip;
+  }
+  .doodle {
+    position: relative;
+    z-index: 5;
+    width: 110px;
+    height: 80px;
+    margin: 0 auto 12px;
+    pointer-events: none;
+    transform-origin: 56px 39px; /* the middle of the drawing */
+  }
+  .doodle img {
+    position: absolute;
+    top: -12px;
+    left: 0;
+    max-width: none;
+  }
+  .light img {
+    filter: invert(1);
+  }
+  .doodle img:last-child,
+  .doodle.rolling img:first-child {
+    visibility: hidden;
+  }
+  .doodle.rolling img:last-child {
+    visibility: visible;
+  }
+  /* The script checks the same width. */
+  @media (min-width: 1100px) {
+    .doodle {
+      position: fixed;
+      top: 20vh;
+      left: min(calc(50% + var(--half-content) - 18px), calc(100% - 100px));
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  const doodle = document.getElementById("doodle")!;
+  const wideScreen = matchMedia("(min-width: 1100px)");
+  let rest: ReturnType<typeof setTimeout>;
+
+  function roll() {
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight - innerHeight,
+      1,
+    );
+    const scrolled = Math.min(Math.max(scrollY, 0), maxScroll);
+    const radius = doodle.offsetWidth * 0.31; // the drawing, not the image
+    let x = 0;
+    let y = 0;
+    let distance = scrolled;
+    if (wideScreen.matches) {
+      y = (scrolled / maxScroll) * innerHeight * 0.55;
+      distance += y;
+    } else {
+      x = Math.min(scrolled, innerWidth);
+    }
+    doodle.style.transform = `translate(${x}px, ${y}px) rotate(${distance / radius}rad)`;
+  }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    roll();
+    addEventListener("resize", roll);
+    addEventListener(
+      "scroll",
+      () => {
+        roll();
+        doodle.classList.add("rolling");
+        clearTimeout(rest);
+        rest = setTimeout(() => doodle.classList.remove("rolling"), 150);
+      },
+      { passive: true },
+    );
+  }
+</script>
