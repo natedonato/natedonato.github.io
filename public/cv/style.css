@@ -152,6 +152,10 @@ h6 {
     border-right: 0.75rem solid rgb(255, 255, 255);
 }
 
+.card-no-img .card-detail::before{
+  display: none;
+}
+
 .card:nth-of-type(even) .card-detail:before{
   left: auto;
   right: -0.75rem;
