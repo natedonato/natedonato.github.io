@@ -24,6 +24,8 @@ Add a file to one of these folders. The file name becomes the URL, e.g.
 Add `draft: true` to keep a post out of the live site. Each folder has an example draft to copy.
 Photos sit next to their post and are resized automatically.
 
+Wrap text in `<pre class="text">` when its exact spacing matters.
+
 Art posts hold GIFs and glitch art. The files are never resized. Each one lists its images, and tags are optional:
 
 ```yaml

@@ -54,6 +54,13 @@ const { Content } = await render(post);
     padding: 1em;
     overflow-x: auto;
   }
+  /* Plain text where the original spacing matters. */
+  .body :global(pre.text) {
+    padding: 0;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   img + .body,
   .art + .body {
     margin-top: 1em;

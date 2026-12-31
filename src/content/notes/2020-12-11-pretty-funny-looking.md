@@ -1,0 +1,6 @@
+---
+date: 2020-12-11 20:13:11
+archive: true
+---
+
+pretty, funny, looking

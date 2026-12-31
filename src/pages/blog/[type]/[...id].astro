@@ -24,8 +24,8 @@ const description =
 
 <Blog title={title} description={description}>
   <nav>
-    {post.collection === "art" ? (
-      <a href="/blog/art/">&lt;== art</a>
+    {post.data.archive ? (
+      <a href={`/blog/${post.collection}/`}>&lt;== {post.collection}</a>
     ) : (
       <a href="/blog/">&lt;== blog</a>
     )}
