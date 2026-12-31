@@ -39,3 +39,13 @@ To add another component, create it in `src/components/` and list it in `PostBod
 - `public/`: files served as they are, including the rain page sounds and the zine PDFs
 
 Other repos also publish under this domain (such as `/generative/`), so don't reuse their names for pages.
+
+## Page fades in other projects
+
+Any project served from `www.natedonato.com` can fade to and from this site. Add this inside its `<head>`:
+
+```html
+<script src="/page-transition.js"></script>
+```
+
+If the page color comes from a canvas or image, add it with `data-color="#123456"`. Links between pages need to stay on `www` (or use paths like `/generative/`), because a redirect skips the fade.
