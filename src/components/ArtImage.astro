@@ -1,0 +1,23 @@
+---
+// Shows the original file untouched, because resizing can smear glitches and pixel art.
+// Transparent images get a grey backdrop so black and white lines both show up.
+interface Props {
+  image: { src: ImageMetadata; alt: string };
+}
+const { src, alt } = Astro.props.image;
+---
+
+<img
+  src={src.src}
+  width={src.width}
+  height={src.height}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+/>
+
+<style>
+  img {
+    background: #999;
+  }
+</style>

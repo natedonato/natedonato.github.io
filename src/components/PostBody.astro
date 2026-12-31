@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { Image } from "astro:assets";
 import type { Post } from "../lib/posts";
+import ArtImage from "./ArtImage.astro";
 import Popup from "./Popup.astro";
 
 interface Props {
@@ -18,10 +19,27 @@ const { Content } = await render(post);
     width={Math.min(1400, post.data.image.width)}
   />
 )}
+{post.collection === "art" && <div class="art">
+  {post.data.images.map((image) => (
+    <ArtImage image={image} />
+  ))}
+</div>}
 {/* Components listed here can be used in any .mdx post without importing them. */}
 <div class="body"><Content components={{ Popup }} /></div>
 
+{post.collection === "art" && post.data.tags.length > 0 && <p class="tags">
+  {post.data.tags.map((tag) => `#${tag}`).join(" ")}
+</p>}
+
 <style>
+  .art {
+    display: grid;
+    gap: 12px;
+  }
+  .tags {
+    margin-top: 1em;
+    font-size: 13px;
+  }
   .body :global(> * + *) {
     margin-top: 1em;
   }
@@ -36,7 +54,8 @@ const { Content } = await render(post);
     padding: 1em;
     overflow-x: auto;
   }
-  img + .body {
+  img + .body,
+  .art + .body {
     margin-top: 1em;
   }
 </style>

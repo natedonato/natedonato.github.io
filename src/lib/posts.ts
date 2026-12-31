@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
-export const postTypes = ["essays", "notes", "photos"] as const;
+export const postTypes = ["essays", "notes", "photos", "art"] as const;
 export type PostType = (typeof postTypes)[number];
 export type Post = CollectionEntry<PostType>;
 
@@ -27,8 +27,10 @@ export const formatDate = (date: Date) =>
     timeZone: "UTC",
   });
 
+const labels = { notes: "Note", photos: "Photo", art: "Art" };
+
 /** Text for page titles and the RSS feed, since only essays have real titles. */
 export const postTitle = (post: Post) =>
   post.collection === "essays"
     ? post.data.title
-    : `${post.collection === "photos" ? "Photo" : "Note"}, ${formatDate(post.data.date)}`;
+    : `${labels[post.collection]}, ${formatDate(post.data.date)}`;

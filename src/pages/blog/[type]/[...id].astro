@@ -17,11 +17,19 @@ const description =
     ? post.data.summary
     : post.collection === "photos"
       ? post.data.alt
-      : "A note by Nate Donato.";
+      : post.collection === "art"
+        ? post.data.images[0].alt
+        : "A note by Nate Donato.";
 ---
 
 <Blog title={title} description={description}>
-  <nav><a href="/blog/">&lt;== blog</a></nav>
+  <nav>
+    {post.collection === "art" ? (
+      <a href="/blog/art/">&lt;== art</a>
+    ) : (
+      <a href="/blog/">&lt;== blog</a>
+    )}
+  </nav>
   <article>
     <h1>{title}</h1>
     {post.collection === "essays" && <time

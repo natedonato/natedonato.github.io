@@ -18,10 +18,23 @@ Add a file to one of these folders. The file name becomes the URL, e.g.
 | --------------------- | -------------------------- |
 | `src/content/notes/`  | `date`                     |
 | `src/content/photos/` | `date`, `image`, `alt`     |
+| `src/content/art/`    | `date`, `images`           |
 | `src/content/essays/` | `date`, `title`, `summary` |
 
 Add `draft: true` to keep a post out of the live site. Each folder has an example draft to copy.
 Photos sit next to their post and are resized automatically.
+
+Art posts hold GIFs and glitch art. The files are never resized. Each one lists its images, and tags are optional:
+
+```yaml
+date: 2013-04-22
+images:
+  - src: ./cubes.gif
+    alt: Spinning cubes
+tags: [gif, python]
+```
+
+Add `archive: true` to any post to leave it out of the main feed and RSS.
 
 ### Components in posts
 
