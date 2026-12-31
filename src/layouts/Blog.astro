@@ -1,0 +1,114 @@
+---
+import PageTransition from "../components/PageTransition.astro";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Nate Donato</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Nate Donato"
+      href="/blog/rss.xml"
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/lmmono10-regular.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <PageTransition links="a, .popup-trigger" />
+  </head>
+  <body>
+    <main><slot /></main>
+    <footer>
+      <a href="/">&lt;== back home</a>
+      <p>© Nate Donato {new Date().getFullYear()}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: LatinModernMono;
+    src: url("/assets/fonts/lmmono10-regular.otf") format("opentype");
+    font-weight: 400;
+    font-display: swap;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  html {
+    background: black;
+  }
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    color: rgb(203, 203, 203);
+    font-family: LatinModernMono, "Courier New", Courier, monospace;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    color: rgb(229, 229, 229);
+    line-height: 1.2;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  a {
+    color: hsl(160, 70%, 69%);
+    transition: color 1s ease;
+  }
+  :focus-visible {
+    outline: 2px dashed;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  time {
+    font-size: 13px;
+  }
+  footer {
+    margin-top: 60px;
+    text-align: center;
+  }
+</style>
+
+<script>
+  import "../scripts/popups";
+
+  // Same drifting link colors as the homepage, unless reduced motion is on.
+  const links = document.querySelectorAll<HTMLElement>("a, .popup-trigger");
+
+  function hueShiftLinks() {
+    const hue = Math.random() * 360;
+    const offset = (5 + Math.random() * 40) * (Math.random() > 0.5 ? 1 : -1);
+    links.forEach((link, i) => {
+      link.style.color = `hsl(${(hue + offset * i) % 360}, 70%, 69%)`;
+    });
+  }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setTimeout(hueShiftLinks, 1000);
+    setInterval(hueShiftLinks, 3000);
+  }
+</script>

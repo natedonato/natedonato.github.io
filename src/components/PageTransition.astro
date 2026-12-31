@@ -1,0 +1,35 @@
+---
+// Builds in the fade between pages and adds the first-visit intro.
+// Put it in <head>.
+import fade from "../scripts/page-transition.js?raw";
+
+interface Props {
+  /** Selector for links whose drifting colors carry over between pages. */
+  links?: string;
+  /** Fade in from black on a first visit. Off for pages with their own intro. */
+  intro?: boolean;
+}
+const { links, intro = true } = Astro.props;
+---
+
+{intro && <style is:inline>
+  /* Set the page color on html, not body, so only the content fades. */
+  html:not(.from-site) {
+    animation: intro-color 1.2s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  html:not(.from-site) body {
+    animation: intro-content 1.2s 0.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes intro-color {
+    from {
+      background-color: black;
+    }
+  }
+  @keyframes intro-content {
+    from {
+      opacity: 0;
+    }
+  }
+</style>}
+
+<script is:inline data-links={links} set:html={fade} />

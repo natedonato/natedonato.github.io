@@ -1,0 +1,100 @@
+---
+import { Image } from "astro:assets";
+import {
+  formatDate,
+  getPosts,
+  postTypes,
+  postUrl,
+  type PostType,
+} from "../lib/posts";
+import Blog from "../layouts/Blog.astro";
+import PostBody from "./PostBody.astro";
+
+interface Props {
+  type?: PostType;
+}
+const { type } = Astro.props;
+const posts = await getPosts(type);
+const title = type ? type[0].toUpperCase() + type.slice(1) : "Blog";
+const tabs = [
+  { label: "all", href: "/blog/", current: !type },
+  ...postTypes.map((t) => ({
+    label: t,
+    href: `/blog/${t}/`,
+    current: t === type,
+  })),
+];
+---
+
+<Blog title={title} description={`${title} by Nate Donato.`}>
+  <h1>{title}</h1>
+  <nav aria-label="Post types">
+    {tabs.map((tab) => <a
+      href={tab.href}
+      aria-current={tab.current ? "page" : undefined}
+      >{tab.label}</a
+    >)}
+    <a href="/blog/rss.xml">rss</a>
+  </nav>
+  {posts.length === 0 && <p>Nothing here yet.</p>}
+  <div class:list={{ grid: type === "photos" }}>
+    {posts.map((post) => <article>
+      {type === "photos" && post.collection === "photos" ? (
+        <a href={postUrl(post)}
+          ><Image
+            src={post.data.image}
+            alt={post.data.alt}
+            width={Math.min(500, post.data.image.width)}
+        /></a>
+      ) : (
+        <>
+          <a href={postUrl(post)}
+            ><time datetime={post.data.date.toISOString()}
+              >{formatDate(post.data.date)}</time
+            ></a
+          >
+          {post.data.draft && <small> (draft)</small>}
+          {post.collection === "essays" ? (
+            <>
+              <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+              <p>{post.data.summary}</p>
+            </>
+          ) : (
+            <PostBody post={post} />
+          )}
+        </>
+      )}
+    </article>)}
+  </div>
+</Blog>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0 40px;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  nav a[aria-current] {
+    text-decoration: underline;
+  }
+  article + article {
+    margin-top: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .grid article {
+    margin: 0;
+  }
+  .grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+</style>
