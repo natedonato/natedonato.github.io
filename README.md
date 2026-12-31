@@ -14,10 +14,10 @@ npm run check    # type check
 Add a file to one of these folders. The file name becomes the URL, e.g.
 `src/content/notes/hello.md` is `/blog/notes/hello/`.
 
-| Folder | Required fields |
-|---|---|
-| `src/content/notes/` | `date` |
-| `src/content/photos/` | `date`, `image`, `alt` |
+| Folder                | Required fields            |
+| --------------------- | -------------------------- |
+| `src/content/notes/`  | `date`                     |
+| `src/content/photos/` | `date`, `image`, `alt`     |
 | `src/content/essays/` | `date`, `title`, `summary` |
 
 Add `draft: true` to keep a post out of the live site. Each folder has an example draft to copy.

@@ -2,16 +2,20 @@
 // Text that shows a picture on hover, focus or tap.
 // Its script lives in src/scripts/popups.ts, because one here would add a gap after the text.
 // Usage in an .mdx post: <Popup src="/assets/about/pigeon.gif" alt="A pigeon">other channels</Popup>
-import type { ImageMetadata } from 'astro';
+import type { ImageMetadata } from "astro";
 
 interface Props {
   src: string | ImageMetadata;
   alt: string;
 }
 const { src, alt } = Astro.props;
-const url = typeof src === 'string' ? src : src.src;
+const url = typeof src === "string" ? src : src.src;
 ---
-<span class="popup-trigger" tabindex="0"><slot /><img class="popup-image" src={url} alt={alt} loading="lazy" /></span><style>
+
+<span class="popup-trigger" tabindex="0"
+  ><slot /><img class="popup-image" src={url} alt={alt} loading="lazy"
+/></span>
+<style>
   .popup-trigger {
     cursor: pointer;
     text-decoration: underline dotted;

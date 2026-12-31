@@ -1,8 +1,10 @@
 ---
-import Feed from '../../../components/Feed.astro';
-import { postTypes } from '../../../lib/posts';
+import Feed from "../../../components/Feed.astro";
+import { postTypes } from "../../../lib/posts";
 
-export const getStaticPaths = () => postTypes.map((type) => ({ params: { type } }));
+export const getStaticPaths = () =>
+  postTypes.map((type) => ({ params: { type } }));
 const { type } = Astro.params;
 ---
+
 <Feed type={type} />
